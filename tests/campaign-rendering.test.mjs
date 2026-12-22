@@ -273,13 +273,14 @@ test("campaign directory distinguishes available websites from unavailable or in
   const cards = $(".campaign-website-card");
   assert.ok(cards.length > 0);
   const firstCopy = cards.slice(0, cards.length / 2);
-  assert.equal(firstCopy.filter("a").length, 4);
-  assert.equal(firstCopy.filter("div").length, 3);
+  assert.equal(firstCopy.filter("a").length, 5);
+  assert.equal(firstCopy.filter("div").length, 2);
   for (const card of firstCopy.filter("div")) {
     assert.ok($(card).find(".campaign-website-status").text());
     assert.equal($(card).find("a,img").length, 0);
   }
   assert.equal($('a[href="https://dobrydrob.pl/"]').length, 2);
+  assert.equal($('a[href="https://stopdezinformacjizywnosciowej.pl/"]').length, 2);
   assert.equal($('a[href^="http:"]').length, 0);
-  assert.equal($('a[href*="wingsofquality"],a[href*="podajindyka"],a[href*="stopdezinformacjizywnosciowej"]').length, 0);
+  assert.equal($('a[href*="wingsofquality"],a[href*="podajindyka"]').length, 0);
 });

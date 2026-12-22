@@ -134,6 +134,8 @@ export default async function ContentDetailPage({
   const image =
     slug === "akcja-stopdezinformacjizywnosciowej"
       ? "/media/stop_dez_clear.png"
+    : slug === "kampanie"
+      ? "/media/kampanie-spot-2026.png"
     : proposals.images && slug === "e-book-o-dezinformacji-zywnosciowej"
       ? page.images.find((url) => /\/grafika-ebook\.webp(?:\?|$)/.test(url))
     : slug === "akty-prawne"
@@ -215,7 +217,7 @@ export default async function ContentDetailPage({
           {image && (
             <img
               src={withBasePath(image)}
-              alt=""
+              alt={slug === "kampanie" ? "Nie każda informacja gra fair. Przekonaj się." : ""}
               className={heroImageClassName}
               style={heroImageStyle}
             />

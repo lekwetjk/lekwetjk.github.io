@@ -454,6 +454,15 @@ test("food disinformation action displays its horizontal logo without cropping",
   assert.match(styles, /\.article-hero-grid > img\.article-hero-image-logo[\s\S]*aspect-ratio: 52 \/ 19[\s\S]*object-fit: contain/);
 });
 
+test("campaigns page uses the recovered local hero image", async () => {
+  const page = await readProjectFile("app/tresc/[slug]/page.tsx");
+  const image = await readFile(new URL("../public/media/kampanie-spot-2026.png", import.meta.url));
+
+  assert.match(page, /slug === "kampanie"\s*\?\s*"\/media\/kampanie-spot-2026\.png"/);
+  assert.match(page, /alt=\{slug === "kampanie" \? "Nie każda informacja gra fair\. Przekonaj się\." : ""\}/);
+  assert.deepEqual(image.subarray(0, 8), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+});
+
 test("important link card logos keep their proportions inside stable frames", async () => {
   const styles = await readProjectFile("app/globals.css");
 
